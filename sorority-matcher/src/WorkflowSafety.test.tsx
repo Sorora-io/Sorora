@@ -44,7 +44,7 @@ test('ranking load errors block saving; retry restores the saved ranking before 
  expect(submitRanking).not.toHaveBeenCalled();
  fireEvent.click(screen.getByRole('button',{name:'Try again'}));
  await waitFor(()=>expect(screen.getByRole('button',{name:'Submit rankings'})).toBeEnabled());
- expect(screen.getByText('Your ranking (1)')).toBeInTheDocument();
+ expect(screen.getByText('1 ranked · Minimum of 1 met')).toBeInTheDocument();
  fireEvent.click(screen.getByRole('button',{name:'Submit rankings'}));
  await waitFor(()=>expect(submitRanking).toHaveBeenCalledWith('g','c',['big']));
 });
@@ -55,7 +55,7 @@ test('roster failure cannot seed an empty draft over existing rankings',async()=
  await screen.findByRole('alert');
  expect(screen.getByRole('button',{name:'Submit rankings'})).toBeDisabled();
  fireEvent.click(screen.getByRole('button',{name:'Try again'}));
- await waitFor(()=>expect(screen.getByText('Your ranking (1)')).toBeInTheDocument());
+ await waitFor(()=>expect(screen.getByText('1 ranked · Minimum of 1 met')).toBeInTheDocument());
  expect(screen.getByRole('button',{name:'Submit rankings'})).toBeEnabled();
  expect(trackEvent).not.toHaveBeenCalled();
 });
@@ -87,7 +87,7 @@ test('past deadline makes the saved ranking read-only', async()=>{
  (useGroup() as any).membership.group.ranking_deadline='2020-01-01';
  (getMyRanking as jest.Mock).mockResolvedValue({rankedIds:['big'],error:null});
  mount(<SubmitRanking/>);
- await screen.findByText('Your ranking (1)');
+ await screen.findByText('1 ranked · Minimum of 1 met');
  expect(screen.getByRole('status',{name:'Ranking availability'})).toHaveTextContent('submissions are closed');
  expect(screen.getByRole('button',{name:'Submit rankings'})).toBeDisabled();
  expect(screen.getByRole('button',{name:'Remove Test Big from ranking'})).toBeDisabled();
@@ -98,17 +98,17 @@ test('ranking controls identify the member and action', async()=>{
  mount(<SubmitRanking/>);
  expect(await screen.findByRole('button',{name:'Move Test Big up'})).toBeDisabled();
  fireEvent.click(screen.getByRole('button',{name:'Remove Test Big from ranking'}));
- expect(screen.getByText('Your ranking (0)')).toBeInTheDocument();
+ expect(screen.getByRole('status', { name: 'Ranking submission status' })).toHaveTextContent('0 of 1 required');
 });
 
 test('ranking network failure preserves choices and enables a deliberate retry', async()=>{
  (getMyRanking as jest.Mock).mockResolvedValue({rankedIds:['big'],error:null});
  (submitRanking as jest.Mock).mockRejectedValueOnce(new Error('Network offline')).mockResolvedValue({error:null});
  mount(<SubmitRanking/>);
- await screen.findByText('Your ranking (1)');
+ await screen.findByText('1 ranked · Minimum of 1 met');
  fireEvent.click(screen.getByRole('button',{name:'Submit rankings'}));
  expect(await screen.findByText(/Could not confirm all ranking changes were saved/)).toBeInTheDocument();
- expect(screen.getByText('Your ranking (1)')).toBeInTheDocument();
+ expect(screen.getByText('1 ranked · Minimum of 1 met')).toBeInTheDocument();
  expect(screen.getByRole('button',{name:'Submit rankings'})).toBeEnabled();
  fireEvent.click(screen.getByRole('button',{name:'Submit rankings'}));
  await waitFor(()=>expect(submitRanking).toHaveBeenCalledTimes(2));
@@ -121,7 +121,7 @@ test('ranking progress and save state follow edits, failures and confirmed saves
  (getMyRanking as jest.Mock).mockResolvedValue({rankedIds:['big'],error:null});
  (submitRanking as jest.Mock).mockResolvedValueOnce({error:'Sample save failure'}).mockResolvedValue({error:null});
  mount(<SubmitRanking/>);
- await screen.findByText('Your ranking (1)');
+ await screen.findByText('1 ranked · Minimum of 1 met');
  expect(screen.getByRole('status',{name:'Ranking submission status'})).toHaveTextContent('Rankings submitted');
  fireEvent.click(screen.getByRole('button',{name:'Second Big'}));
  expect(screen.getByRole('status',{name:'Ranking submission status'})).toHaveTextContent('Unsaved changes');
