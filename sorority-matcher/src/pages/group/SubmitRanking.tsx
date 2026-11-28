@@ -211,7 +211,7 @@ const RankingEditor = () => {
 
             <div className="ss-surface ss-ranking-panel">
               <div className="ss-kicker" style={{ marginBottom: 8 }}>
-                Your ranking ({rankedIds.length})
+                Your ranking
               </div>
               <div className="flex flex-col gap-2 min-h-[120px]">
                 {rankedIds.length === 0 && (
@@ -281,19 +281,27 @@ const RankingEditor = () => {
           </fieldset>
         )}
 
-          <div className="ss-ranking-savebar" aria-label="Submit your rankings">
-          {error && <p role="alert" className="text-[color:var(--ss-error)] text-sm mb-2">{error}</p>}
-          <p className="ss-caption mt-6">Submitting sends this order to your chapter for matching. Changes stay on this page until you submit again.</p>
+        <section className="ss-ranking-savebar" aria-label="Submit your rankings">
+          {error && <p role="alert" className="mb-3 text-sm text-[color:var(--ss-error)]">{error}</p>}
           <div className="ss-ranking-savebar-main">
-            <div role="status" aria-label="Ranking submission status" aria-live="polite" className="ss-ranking-save-status">
-              <span className="font-medium text-[color:var(--ss-ink-2)]">{seeded ? rankedIds.length >= minRequired ? `${rankedIds.length} ranked` : `${rankedIds.length} of ${minRequired} required` : 'Your ranking'}</span>
-              <span className="ss-caption">{deadlineClosed ? 'Submissions closed' : excluded ? 'Not participating this cycle' : !cycleId ? 'No active cycle' : !seeded || loadError ? 'Waiting for your saved ranking' : saveStatus}</span>
+            <div className="min-w-0 space-y-2">
+              <div role="status" aria-label="Ranking submission status" className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
+                {seeded && (
+                  <span className="font-semibold tabular-nums text-[color:var(--ss-ink-2)]">
+                    {rankedIds.length >= minRequired ? `${rankedIds.length} ranked` : `${rankedIds.length} of ${minRequired} required`}
+                  </span>
+                )}
+                <span className="ss-caption">{deadlineClosed ? 'Submissions closed' : excluded ? 'Not participating this cycle' : !cycleId ? 'No active cycle' : !seeded || loadError ? 'Waiting for your saved ranking' : saveStatus}</span>
+              </div>
+              {canSave && (!saved || hasUnsavedChanges) && (
+                <p className="ss-caption">Submit to send this order to your chapter for matching.</p>
+              )}
             </div>
-            <Button data-tour="ranking-submit" size="lg" fullWidth onClick={handleSave} disabled={saving || !canSave || !cycleId}>
+            <Button data-tour="ranking-submit" className="shrink-0" onClick={handleSave} disabled={saving || !canSave || !cycleId}>
               {saving ? 'Submitting…' : 'Submit rankings'}
             </Button>
           </div>
-        </div>
+        </section>
       </section>
     </div>
   );

@@ -4,6 +4,7 @@
   "private": true,
   "dependencies": {
     "@js-temporal/polyfill": "^0.5.1",
+    "@radix-ui/react-select": "2.2.6",
     "@radix-ui/react-toast": "^1.2.15",
     "@radix-ui/react-tooltip": "^1.2.8",
     "@supabase/supabase-js": "^2.101.0",

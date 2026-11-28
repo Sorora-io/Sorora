@@ -1,13 +1,14 @@
 import DuplicateNameWarnings from '../../components/DuplicateNameWarnings';
 import CycleParticipationControls from '../../components/CycleParticipationControls';
 import Button from '../../components/Button';
+import SelectMenu from '../../components/SelectMenu';
 import Avatar from '../../components/Avatar';
 import PageHeader from '../../components/PageHeader';
 import { useAuth } from '../../contexts/AuthContext';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
-import { LayoutGrid, List, ArrowLeft, ChevronDown } from 'lucide-react';
+import { LayoutGrid, List, ArrowLeft } from 'lucide-react';
 import { useGroup } from '../../contexts/GroupContext';
 import { getFullRoster, RosterEntry } from '../../lib/rankings';
 import { groupLabel, MembershipRole, MembershipWithGroup, isEffectiveAdmin } from '../../lib/groups';
@@ -23,6 +24,17 @@ const VIEW_KEY = 'sorora-roster-view';
 
 type SortMode = 'role' | 'az' | 'za';
 const SORT_KEY = 'sorora-roster-sort';
+const SORT_OPTIONS = [
+  { value: 'role', label: 'By member type' },
+  { value: 'az', label: 'Name (A–Z)' },
+  { value: 'za', label: 'Name (Z–A)' },
+] as const;
+const ROLE_OPTIONS = [
+  { value: 'all', label: 'All members' },
+  { value: 'big', label: 'Bigs' },
+  { value: 'little', label: 'Littles' },
+  { value: 'admin', label: 'Admins' },
+] as const;
 
 const displayName = (r: RosterEntry) => r.name || r.email;
 
@@ -35,7 +47,7 @@ export const RosterContent = ({ membership, onNavigate: navigate, embedded = fal
 }) => {
   const { user } = useAuth();
   const [search, setSearch] = useState('');
-  const [roleFilter, setRoleFilter] = useState('all');
+  const [roleFilter, setRoleFilter] = useState<typeof ROLE_OPTIONS[number]['value']>('all');
   const group = membership?.group;
 
   const [view, setView] = useState<View>(() => {
@@ -208,22 +220,8 @@ export const RosterContent = ({ membership, onNavigate: navigate, embedded = fal
             <span className="sr-only">Search roster</span>
             <input type="search" className="ss-input" placeholder="Search members…" value={search} onChange={event => setSearch(event.target.value)} />
           </label>
-          <label className="relative inline-flex items-center"><span className="sr-only">Filter roster by role</span><select aria-label="Filter roster by role" className="ss-input appearance-none block !pr-10" value={roleFilter} onChange={event => setRoleFilter(event.target.value)}>
-            <option value="all">All members</option><option value="big">Bigs</option><option value="little">Littles</option><option value="admin">Admins</option>
-          </select><span className="pointer-events-none absolute inset-y-0 right-3 flex items-center"><ChevronDown size={16} aria-hidden="true" /></span></label>
-          <div className="relative inline-flex items-center">
-          <select
-            aria-label="Sort roster"
-            value={sortMode}
-            onChange={e => changeSort(e.target.value as SortMode)}
-            className="appearance-none text-sm bg-white/60 border border-[color:var(--ss-input-border)] rounded-control pl-4 pr-10 py-2 text-[color:var(--ss-ink-3)] focus:outline-none focus:border-[color:var(--ss-jade)]"
-          >
-            <option value="role">By member type</option>
-            <option value="az">Name (A–Z)</option>
-            <option value="za">Name (Z–A)</option>
-          </select>
-          <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-[color:var(--ss-ink-3)]"><ChevronDown size={16} aria-hidden="true" /></span>
-          </div>
+          <SelectMenu label="Filter roster by role" value={roleFilter} options={ROLE_OPTIONS} onChange={setRoleFilter} />
+          <SelectMenu label="Sort roster" value={sortMode} options={SORT_OPTIONS} onChange={changeSort} />
           <div className="inline-flex items-center gap-1 bg-white/60 border border-[color:var(--ss-input-border)] rounded-control p-1">
             <Button variant="ghost" size="sm"
               onClick={() => changeView('list')}

@@ -54,3 +54,5 @@ The shared `Button` defaults to the control radius. Avoid per-page pixel overrid
 - Structure through alignment: distinguish task, chapter-progress, and personal-ranking sections with consistent headings, spacing, neutral rules, and clear grouping. Avoid decorative shadows or coloured framing.
 - Colour with a purpose: dark green marks primary actions. Softer greens support selections and status; preserve the deadline badge's approved colours. Secondary actions at the same priority use the same outlined style.
 - Specific copy: describe the actual task or count instead of generic welcome or motivational copy.
+
+- Never append parenthesized counts to headings, tabs, or other UI labels. When the count adds information, use natural copy such as “8 members” or “3 of 5 required,” or use an existing count badge. Skip counts already shown nearby.
