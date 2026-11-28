@@ -100,7 +100,7 @@ const ContactUs = () => {
                 id="contact-message"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="What's up?"
+                placeholder="How can we help?"
                 rows={5}
                 className="ss-input resize-none"
               />

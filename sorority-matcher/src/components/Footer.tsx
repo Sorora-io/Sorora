@@ -22,7 +22,7 @@ const Footer = () => {
             href="https://www.instagram.com/sorora.app/"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Sorora on Instagram"
+            aria-label="@sorora.app on Instagram"
             className="inline-flex items-center gap-2 hover:text-[color:var(--ss-ink-2)] transition-colors"
           >
             <Instagram size={18} aria-hidden="true" />

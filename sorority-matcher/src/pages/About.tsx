@@ -1,20 +1,39 @@
 import PageHeader from '../components/PageHeader';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Check, Sparkles, Scale, Ruler } from 'lucide-react';
+import { ArrowLeft, Check } from 'lucide-react';
 
 const missionItems = [
   {
-    icon: Sparkles,
+    illustration: (
+      <>
+        <path d="M6 30v-4a8 8 0 0 1 16 0v4M28 30v-3a7 7 0 0 1 14 0v3" fill="var(--ss-pill-bg)" />
+        <circle cx="14" cy="11" r="5" fill="var(--ss-pill-bg)" />
+        <circle cx="35" cy="15" r="4" fill="var(--ss-pill-bg)" />
+        <path d="M16 32c4 5 12 5 16 0" stroke="var(--ss-jade-soft)" />
+      </>
+    ),
     title: 'Streamline the big-little process',
     body: 'One shared flow for collegiate fraternities and sororities — collect preferences, run the match, done.',
   },
   {
-    icon: Scale,
+    illustration: (
+      <>
+        <path d="M9 12h9c7 0 8 7 15 7h7M9 26h9c7 0 8-7 15-7" />
+        <circle cx="8" cy="12" r="4" fill="var(--ss-pill-bg)" />
+        <circle cx="8" cy="26" r="4" fill="var(--ss-pill-bg)" />
+        <circle cx="39" cy="19" r="5" fill="var(--ss-pill-bg)" />
+      </>
+    ),
     title: 'Take bias out of the matching',
     body: 'Every ranking is weighed by the same math. No one gets a nudge; no one gets left behind.',
   },
   {
-    icon: Ruler,
+    illustration: (
+      <>
+        <path d="M24 11c-4-4-11-5-18-3v23c7-2 14-1 18 3 4-4 11-5 18-3V8c-7-2-14-1-18 3Z" fill="var(--ss-pill-bg)" />
+        <path d="M24 11v23m-13-18c3-1 6 0 9 1m-9 5c3-1 6 0 9 1m8-6c3-1 6-2 9-1m-9 7c3-1 6-2 9-1" />
+      </>
+    ),
     title: 'Standardize chapter practices',
     body: 'A repeatable process so every semester feels fair to everyone joining and everyone matching.',
   },
@@ -93,20 +112,28 @@ const About = () => {
               What we're building for.
             </h2>
 
-            <div className="mt-6 grid gap-3 md:grid-cols-3">
-              {missionItems.map(({ icon: Icon, title, body }) => (
-                <div
-                  key={title}
-                  className="group rounded-2xl border border-[color:var(--ss-surface-border)] bg-white/70 p-4 transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_25px_-20px_rgba(15,45,32,0.5)]"
-                >
-                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[color:var(--ss-pill-bg)] text-[color:var(--ss-jade-deep)]">
-                    <Icon size={18} strokeWidth={2} />
+            <ul className="mt-6 grid gap-5 md:grid-cols-3">
+              {missionItems.map(({ illustration, title, body }) => (
+                <li key={title} className="grid grid-cols-[48px_minmax(0,1fr)] items-start gap-3 md:block">
+                  <svg
+                    aria-hidden="true"
+                    className="h-10 w-12 text-[color:var(--ss-jade-deep)]"
+                    viewBox="0 0 48 40"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    {illustration}
+                  </svg>
+                  <div className="md:mt-3">
+                    <h3 className="text-sm font-semibold text-[color:var(--ss-ink-1)]">{title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-[color:var(--ss-ink-5)]">{body}</p>
                   </div>
-                  <h3 className="mt-3 text-sm font-semibold text-[color:var(--ss-ink-1)]">{title}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[color:var(--ss-ink-5)]">{body}</p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
 
             <p className="mt-6 pt-5 border-t border-[color:var(--ss-surface-border)] text-sm leading-relaxed text-[color:var(--ss-ink-4)]">
               Sorora uses a smart matching algorithm to create the best possible Big–Little pairings based on mutual
