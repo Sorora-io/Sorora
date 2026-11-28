@@ -121,8 +121,9 @@ const Status = () => {
 
   const renderList = (label: string, list: SubmissionStatusRow[]) => (
     <div className="ss-surface">
-      <div className="ss-kicker" style={{ marginBottom: 8 }}>
-        {label} ({list.filter(r => r.submitted).length}/{list.length} submitted)
+      <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <h2 className="ss-kicker !mb-0">{label}</h2>
+        {list.length > 0 && <p className="ss-caption">{list.filter(r => r.submitted).length} of {list.length} submitted</p>}
       </div>
       {list.length === 0 ? (
         <p className="ss-caption">No one approved yet.</p>

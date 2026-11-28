@@ -104,7 +104,8 @@ test('submission filter applies to both roles without changing cohort totals or 
   expect(screen.queryByText('Submitted Little')).not.toBeInTheDocument();
   expect(screen.getByText('Waiting Big')).toBeInTheDocument();
   expect(screen.getByText('Waiting Little')).toBeInTheDocument();
-  expect(screen.getByText('Bigs (1/2 submitted)')).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Bigs' })).toBeInTheDocument();
+  expect(screen.getAllByText('1 of 2 submitted')).toHaveLength(2);
   fireEvent.change(screen.getByRole('combobox',{name:'Submission filter'}),{target:{value:'submitted'}});
   expect(screen.getByText('Submitted Big')).toBeInTheDocument();
   expect(screen.getByText('Submitted Little')).toBeInTheDocument();
