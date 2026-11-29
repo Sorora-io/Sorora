@@ -1,6 +1,6 @@
+import HomeWordmark from '../components/HomeWordmark';
 import PageHeader from '../components/PageHeader';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Check } from 'lucide-react';
 
 const missionItems = [
   {
@@ -81,15 +81,7 @@ const About = () => {
         />
 
         <PageHeader className="relative flex items-center justify-between mb-10">
-          <Link to="/" className="font-display italic text-2xl font-medium text-[color:var(--ss-ink-1)]">
-            sorora
-          </Link>
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 px-5 py-2 text-sm min-h-[36px] rounded-control border border-[color:var(--ss-jade-line)] bg-transparent text-[color:var(--ss-ink-2)] font-medium hover:bg-[color:var(--ss-button-hover)] transition-colors whitespace-nowrap"
-          >
-            <ArrowLeft size={14} /> Back to home
-          </Link>
+          <HomeWordmark />
         </PageHeader>
 
         <div className="relative text-center mb-14">
@@ -97,19 +89,16 @@ const About = () => {
           <h1 className="mt-2 font-display text-[38px] md:text-[52px] leading-[1.05] font-medium text-[color:var(--ss-ink-1)]">
             Matches you can trust,
             <br />
-            <span className="italic text-[color:var(--ss-jade-soft)]">math that stays out of the way.</span>
+            <span className="italic text-[color:var(--ss-jade-soft)]">backed by research</span>
           </h1>
         </div>
 
         <div className="relative flex flex-col gap-6">
           {/* Our mission */}
           <section className="relative rounded-panel bg-white/60 border border-[color:var(--ss-surface-border)] p-6 md:p-8 shadow-[0_10px_30px_-25px_rgba(15,45,32,0.4)]">
-            <div className="flex items-center gap-2 mb-1">
-              <span aria-hidden="true" className="inline-flex h-1.5 w-1.5 shrink-0 rounded-full bg-[color:var(--ss-jade-soft)]" />
-              <div className="ss-kicker !mb-0">Our mission</div>
-            </div>
+            <div className="ss-kicker !mb-1">Our mission</div>
             <h2 className="font-display text-[26px] md:text-[28px] font-medium text-[color:var(--ss-ink-1)]">
-              What we're building for.
+              What we're building for
             </h2>
 
             <ul className="mt-6 grid gap-5 md:grid-cols-3">
@@ -143,12 +132,9 @@ const About = () => {
 
           {/* How it works — timeline */}
           <section className="relative rounded-panel bg-white/60 border border-[color:var(--ss-surface-border)] p-6 md:p-8 shadow-[0_10px_30px_-25px_rgba(15,45,32,0.4)]">
-            <div className="flex items-center gap-2 mb-1">
-              <span aria-hidden="true" className="inline-flex h-1.5 w-1.5 shrink-0 rounded-full bg-[color:var(--ss-jade-soft)]" />
-              <div className="ss-kicker !mb-0">How it works</div>
-            </div>
+            <div className="ss-kicker !mb-1">How it works</div>
             <h2 className="font-display text-[26px] md:text-[28px] font-medium text-[color:var(--ss-ink-1)]">
-              Three passes over your preferences.
+              Three passes over your preferences
             </h2>
 
             <ol className="mt-6">
@@ -178,30 +164,18 @@ const About = () => {
             </ol>
           </section>
 
-          {/* Why it works — checkmark rows */}
-          <section className="relative rounded-panel bg-[color:var(--ss-jade-deep)] text-white p-6 md:p-8 shadow-[0_20px_50px_-30px_rgba(15,45,32,0.7)] overflow-hidden">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-white/5 blur-2xl"
-            />
-            <div className="relative flex items-center gap-2 mb-1">
-              <span aria-hidden="true" className="inline-flex h-1.5 w-1.5 shrink-0 rounded-full bg-white/70" />
-              <div className="ss-kicker !mb-0 text-white/80">Why it works</div>
-            </div>
-            <h2 className="relative font-display text-[26px] md:text-[28px] font-medium">
-              Stable in theory, fair in practice.
+          {/* Why it works */}
+          <section className="relative rounded-panel bg-white/60 border border-[color:var(--ss-surface-border)] p-6 md:p-8 shadow-[0_10px_30px_-25px_rgba(15,45,32,0.4)]">
+            <div className="ss-kicker !mb-1">Why it works</div>
+            <h2 className="font-display text-[26px] md:text-[28px] font-medium text-[color:var(--ss-ink-1)]">
+              Stable in theory, fair in practice
             </h2>
 
-            <ul className="relative mt-6 grid gap-3 md:grid-cols-2">
+            <ul className="mt-6 grid gap-x-6 gap-y-4 md:grid-cols-2">
               {promises.map(item => (
-                <li
-                  key={item}
-                  className="flex items-start gap-3 rounded-xl bg-white/10 backdrop-blur-sm p-3 border border-white/10"
-                >
-                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/90 text-[color:var(--ss-jade-deep)]">
-                    <Check size={12} strokeWidth={3} />
-                  </span>
-                  <span className="text-sm leading-relaxed text-white/90">{item}</span>
+                <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-[color:var(--ss-ink-4)]">
+                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[color:var(--ss-jade-soft)]" />
+                  <span>{item}</span>
                 </li>
               ))}
             </ul>

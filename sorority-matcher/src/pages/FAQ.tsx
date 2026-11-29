@@ -1,3 +1,4 @@
+import HomeWordmark from '../components/HomeWordmark';
 import Button from '../components/Button';
 import { ArrowLeft } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
@@ -124,8 +125,6 @@ const SECTIONS: FaqSection[] = [
 const FAQ = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const backTo = user ? "/dashboard" : "/";
-  const backLabel = user ? "Back to dashboard" : "Back to home";
   const [openKeys, setOpenKeys] = useState<Set<string>>(new Set([`${SECTIONS[0].id}-0`]));
 
   const toggle = (key: string) => {
@@ -141,12 +140,12 @@ const FAQ = () => {
     <div className="min-h-screen w-full flex flex-col items-center px-5 md:px-8 py-8">
       <section className="ss-frost w-full max-w-3xl rounded-panel bg-white/25 shadow-[0_20px_60px_-40px_rgba(15,45,32,0.35)] px-6 md:px-12 pt-8 pb-10 md:pt-10 md:pb-14 flex flex-col">
         <PageHeader className="flex flex-wrap items-center justify-between gap-3 mb-8">
-          <Link to="/" className="font-display italic text-2xl font-medium text-[color:var(--ss-ink-1)]">
-            sorora
-          </Link>
-          <Button variant="quiet" size="sm" onClick={() => navigate(backTo)}>
-            <ArrowLeft size={14} aria-hidden="true" /> {backLabel}
-          </Button>
+          <HomeWordmark />
+          {user && (
+            <Button variant="quiet" size="sm" onClick={() => navigate('/dashboard')}>
+              <ArrowLeft size={14} aria-hidden="true" /> Back to dashboard
+            </Button>
+          )}
         </PageHeader>
 
         <div className="text-center mb-8">
@@ -216,7 +215,7 @@ const FAQ = () => {
         </div>
 
         <div className="text-center mt-8">
-          <Button variant="quiet" size="sm" className="mb-4" onClick={() => navigate(backTo)}><ArrowLeft size={14} aria-hidden="true" /> {backLabel}</Button>
+          {user && <Button variant="quiet" size="sm" className="mb-4" onClick={() => navigate('/dashboard')}><ArrowLeft size={14} aria-hidden="true" /> Back to dashboard</Button>}
           <p className="ss-caption">
             Still have questions?{' '}
             <Link to="/contact" className="underline underline-offset-4 text-[color:var(--ss-ink-2)] font-medium">
