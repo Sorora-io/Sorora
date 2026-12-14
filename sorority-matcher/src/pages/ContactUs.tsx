@@ -1,4 +1,4 @@
-import HomeWordmark from '../components/HomeWordmark';
+import PublicPageNavigation from '../components/PublicPageNavigation';
 import PageHeader from '../components/PageHeader';
 import { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
@@ -42,7 +42,7 @@ const ContactUs = () => {
   return (
     <div className="min-h-screen w-full flex flex-col items-center px-6 py-10">
       <PageHeader className="w-full max-w-xl mb-6 flex items-center justify-between">
-        <HomeWordmark />
+        <PublicPageNavigation currentPage="/contact" />
       </PageHeader>
 
       <section className="ss-frost w-full max-w-xl rounded-panel px-6 py-10 md:px-10 md:py-12 shadow-card">

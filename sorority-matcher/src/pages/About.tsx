@@ -1,4 +1,4 @@
-import HomeWordmark from '../components/HomeWordmark';
+import PublicPageNavigation from '../components/PublicPageNavigation';
 import PageHeader from '../components/PageHeader';
 import { Link } from 'react-router-dom';
 
@@ -81,7 +81,7 @@ const About = () => {
         />
 
         <PageHeader className="relative flex items-center justify-between mb-10">
-          <HomeWordmark />
+          <PublicPageNavigation currentPage="/about" />
         </PageHeader>
 
         <div className="relative text-center mb-14">
