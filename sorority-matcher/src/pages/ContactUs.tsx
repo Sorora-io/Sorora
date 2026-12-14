@@ -1,5 +1,3 @@
-import PublicPageNavigation from '../components/PublicPageNavigation';
-import PageHeader from '../components/PageHeader';
 import { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { sendContactMessage } from '../lib/contact';
@@ -40,14 +38,10 @@ const ContactUs = () => {
   };
 
   return (
-    <div className="min-h-screen w-full flex flex-col items-center px-6 py-10">
-      <PageHeader className="w-full max-w-xl mb-6 flex items-center justify-between">
-        <PublicPageNavigation currentPage="/contact" />
-      </PageHeader>
-
-      <section className="ss-frost w-full max-w-xl rounded-panel px-6 py-10 md:px-10 md:py-12 shadow-card">
+    <div className="min-h-screen w-full flex flex-col items-center px-5 py-8 md:px-8">
+      <section className="ss-frost w-full max-w-3xl rounded-panel bg-white/25 px-6 pt-8 pb-10 shadow-[0_20px_60px_-40px_rgba(15,45,32,0.35)] md:px-12 md:pt-10 md:pb-14">
         <div className="ss-kicker">Contact</div>
-        <h1 className="font-display text-[32px] md:text-[38px] leading-[1.1] font-semibold text-[color:var(--ss-ink-1)] mb-8">
+        <h1 className="font-display text-[38px] md:text-[46px] leading-[1.1] font-medium text-[color:var(--ss-ink-1)] mb-8">
           Question, bug, or feedback?
         </h1>
 
@@ -64,6 +58,8 @@ const ContactUs = () => {
               <label className="ss-label" htmlFor="contact-name">Name</label>
               <input
                 id="contact-name"
+                name="contact-name"
+                autoComplete="section-contact name"
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -75,6 +71,8 @@ const ContactUs = () => {
               <label className="ss-label" htmlFor="contact-email">Email</label>
               <input
                 id="contact-email"
+                name="contact-email"
+                autoComplete="section-contact email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -86,6 +84,7 @@ const ContactUs = () => {
               <label className="ss-label" htmlFor="contact-message">Message</label>
               <textarea
                 id="contact-message"
+                autoComplete="off"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="How can we help?"

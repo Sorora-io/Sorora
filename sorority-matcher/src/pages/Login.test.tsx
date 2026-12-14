@@ -84,7 +84,7 @@ test('switching from join to create clears the chapter-code error', () => {
   mockParams = new URLSearchParams('mode=signup&path=join');
   render(<Login />); next();
   expect(screen.getByText('Please enter your chapter code.')).toBeInTheDocument();
-  fireEvent.click(screen.getByText('Create a chapter instead.'));
+  fireEvent.click(screen.getByRole('button', { name: 'Create a chapter instead' }));
   expect(screen.queryByText('Please enter your chapter code.')).not.toBeInTheDocument();
   next();
   expect(screen.getByText('Please enter your chapter’s name.')).toBeInTheDocument();

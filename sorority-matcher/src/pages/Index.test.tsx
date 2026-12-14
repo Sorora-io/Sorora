@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import Index from './Index';
 import { getMyProfile } from '../lib/profile';
 import { queryKeys } from '../lib/queryKeys';
-jest.mock('react-router-dom', () => ({ useNavigate: () => jest.fn(), Navigate: ({ to, replace }: any) => <div role="status">Redirect to {to} {replace ? 'with replacement' : ''}</div> }), { virtual: true });
+jest.mock('react-router-dom', () => ({ useNavigate: () => jest.fn(), useSearchParams: () => [new URLSearchParams()], Navigate: ({ to, replace }: any) => <div role="status">Redirect to {to} {replace ? 'with replacement' : ''}</div> }), { virtual: true });
 jest.mock('../components/SceneShell', () => ({ __esModule: true, default: ({ children, footer }: any) => <main>{children}{footer}</main>, SceneDots: () => null }));
 jest.mock('../contexts/AuthContext', () => ({ useAuth: () => ({ user: { id: 'member-1' } }) }));
 let mockGroup: any;

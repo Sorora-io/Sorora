@@ -458,16 +458,9 @@
 .ss-page-heading { font-size: 28px; font-weight: 550; line-height: 1.2; letter-spacing: -.02em; }
 
 /* Stable public intro: the footer keeps the same baseline across slides. */
-.ss-intro-frame { min-height: 610px; }
-.ss-intro-frame > header { min-height: 40px; }
-.ss-intro-frame .ss-intro-actions { min-height: 120px; align-content: start; }
-.ss-intro-frame > div:last-child { margin-top: auto; padding-top: 32px; }
-@media (max-width: 639px) {
-  .ss-intro-frame { min-height: 720px; padding-left: 20px; padding-right: 20px; }
-  .ss-intro-frame > div:first-of-type { min-height: 300px; flex: 0 0 auto; }
-  .ss-intro-frame .ss-intro-actions { min-height: 190px; }
-  .ss-intro-frame .ss-intro-actions button { padding-left: 20px; padding-right: 20px; }
-}
+.ss-intro-frame > div:first-of-type { flex: 0 0 auto; }
+.ss-intro-frame > div:last-child { margin-top: 24px; }
+
 
 .ss-guided-tour { position: fixed; z-index: 60; bottom: 20px; right: 20px; width: min(420px, calc(100vw - 32px)); padding: 20px; border: 1px solid var(--ss-jade-line); border-radius: var(--ss-radius-panel); background: #fff; box-shadow: 0 8px 32px #12382b26; color: var(--ss-ink-1); max-height: calc(100dvh - 32px); overflow-y: auto; }
 .ss-touring { padding-bottom: 300px; }

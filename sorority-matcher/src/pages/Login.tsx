@@ -314,24 +314,7 @@ const Login = () => {
     };
 
     return (
-      <SceneShell
-        topRightLabel="Start tour"
-        footer={
-          <Button
-            variant="outline"
-            size="md"
-            onClick={() => {
-              setMode('signup');
-              setStep('find-chapter');
-              setPath('join');
-              setError('');
-              setSuccessMessage('');
-            }}
-          >
-            Don't have an account? Sign up
-          </Button>
-        }
-      >
+      <SceneShell topRightLabel={null}>
         <Heading text="Welcome back to sorora." />
         <Sub text="Sign in to jump back into your chapter." />
 
@@ -353,7 +336,7 @@ const Login = () => {
               className="ss-input"
               value={email}
               onChange={e => setEmail(e.target.value)}
-              placeholder="you@university.edu"
+              placeholder="you@example.com"
               required
             />
           </div>
@@ -389,6 +372,23 @@ const Login = () => {
             </Button>
           </div>
         </form>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-1 text-sm">
+          <span className="text-[color:var(--ss-ink-5)]">Don’t have an account?</span>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="!min-h-[44px] !px-2 font-semibold"
+            onClick={() => {
+              setMode('signup');
+              setStep('find-chapter');
+              setPath('join');
+              setError('');
+              setSuccessMessage('');
+            }}
+          >
+            Sign up
+          </Button>
+        </div>
       </SceneShell>
     );
   }
@@ -415,13 +415,28 @@ const Login = () => {
     };
     return (
       <SceneShell
+        topRightLabel={null}
         footer={
-          <NavRow>
-            <BackButton target="exit" />
-            <Button size="lg" onClick={handleContinue} disabled={loading}>
-              {loading ? '...' : 'Continue'} <ArrowRight size={16} />
+          <>
+            <NavRow>
+              <BackButton target="exit" />
+              <Button size="lg" onClick={handleContinue} disabled={loading}>
+                {loading ? '...' : 'Continue'} <ArrowRight size={16} />
+              </Button>
+            </NavRow>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="!min-h-[44px] !px-3"
+              onClick={() => {
+                setError('');
+                setPath('create');
+                setStep('chapter-name');
+              }}
+            >
+              Create a chapter instead
             </Button>
-          </NavRow>
+          </>
         }
       >
         <Heading text="Let’s find your chapter." />
@@ -436,9 +451,6 @@ const Login = () => {
             onChange={e => setJoinCode(e.target.value.toUpperCase())}
             placeholder="e.g. XK7P2QRT"
           />
-          <p className="ss-caption mt-3">
-            Don't have a code yet? <button type="button" onClick={() => { setError(''); setPath('create'); setStep('chapter-name'); }} className="underline underline-offset-4">Create a chapter instead.</button>
-          </p>
           {error && <p className="mt-3 text-[color:var(--ss-error)] text-sm">{error}</p>}
         </div>
       </SceneShell>
@@ -448,6 +460,7 @@ const Login = () => {
   if (step === 'chapter-name') {
     return (
       <SceneShell
+        topRightLabel={null}
         footer={
           <NavRow>
             <BackButton target="exit" />
@@ -488,6 +501,7 @@ const Login = () => {
   if (step === 'chapter-school') {
     return (
       <SceneShell
+        topRightLabel={null}
         footer={
           <NavRow>
             <BackButton target="chapter-name" />
@@ -531,6 +545,7 @@ const Login = () => {
   if (step === 'role') {
     return (
       <SceneShell
+        topRightLabel={null}
         footer={
           <NavRow>
             <BackButton target="find-chapter" />
@@ -574,6 +589,7 @@ const Login = () => {
   // step === 'account'
   return (
     <SceneShell
+      topRightLabel={null}
       footer={
         <NavRow>
           <BackButton target={path === 'create' ? 'chapter-school' : 'role'} />

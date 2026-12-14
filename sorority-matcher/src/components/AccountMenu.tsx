@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useGroup } from '../contexts/GroupContext';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, UserRound } from 'lucide-react';
 import Button from './Button';
 import Avatar from './Avatar';
 import SuperuserLink from './SuperuserLink';
@@ -75,11 +75,11 @@ const AccountMenu = ({ superuserMode = false }: { superuserMode?: boolean }) => 
     <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1 text-left">
       <div ref={accountContainer} className="relative">
         <button ref={accountTrigger} type="button" onClick={() => setOpen(value => !value)}
-          aria-label={`Account options for ${displayName || 'you'}`} aria-expanded={open}
+          aria-label={`${displayName || 'Account'} · Account options`} aria-expanded={open}
           className="flex min-w-0 items-center gap-2 rounded-control px-2 py-1 hover:bg-[color:var(--ss-button-hover)] transition-colors">
           {profilePending ? (
             <span aria-hidden="true" className="h-8 w-8 shrink-0 rounded-full bg-[color:var(--ss-pill-bg)] motion-safe:animate-pulse" />
-          ) : <Avatar src={profile?.avatar_url} name={displayName} email={user?.email} size="sm" />}
+          ) : <Avatar src={profile?.avatar_url} name={displayName} email={user?.email} size="sm" fallback={<UserRound size={16} aria-hidden="true" />} />}
           <span className="max-w-[9rem] truncate text-sm text-[color:var(--ss-ink-2)]">
             {displayName || 'Account'}
           </span>

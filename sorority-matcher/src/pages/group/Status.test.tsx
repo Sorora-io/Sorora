@@ -4,6 +4,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router-dom';
 import Status from './Status';
+import { TooltipProvider } from '../../components/ui/tooltip';
 import { downloadRankingExport, getRankingExport } from '../../lib/rankingExport';
 let mockBlind = true;
 let mockMaximum = 3;
@@ -13,15 +14,17 @@ jest.mock('../../components/PageHeader', () => ({ __esModule: true, default: ({ 
 jest.mock('../../lib/rankings', () => ({ getSubmissionStatus: jest.fn(async () => ({ rows: [], error: null })), runMatching: jest.fn() }));
 jest.mock('../../lib/reminders', () => ({ sendRankingReminders: jest.fn() }));
 jest.mock('../../lib/rankingExport', () => ({ downloadRankingExport: jest.fn(), getRankingExport: jest.fn() }));
-const mount = (path = '/group/status') => render(<MemoryRouter initialEntries={[path]}><QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><Status /></QueryClientProvider></MemoryRouter>);
+const mount = (path = '/group/status') => render(<MemoryRouter initialEntries={[path]}><QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><TooltipProvider><Status /></TooltipProvider></QueryClientProvider></MemoryRouter>);
 beforeEach(() => { jest.clearAllMocks(); mockBlind = true; (getSubmissionStatus as jest.Mock).mockResolvedValue({ rows: [], error: null }); });
 test('blind chapters cannot download ranked choices and have no separate submissions download', async () => {
   (downloadRankingExport as jest.Mock).mockResolvedValue(undefined);
   mount();
-  expect(screen.getByRole('button', { name: 'Download ranked choices' })).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Download ranked choices' })).toHaveAttribute('aria-disabled', 'true');
   expect(screen.queryByRole('button', { name: 'View member rankings' })).not.toBeInTheDocument();
   expect(screen.queryByRole('button',{name:'Export submissions CSV'})).not.toBeInTheDocument();
+  expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole('button',{name:'Download ranked choices'}));
+  expect(await screen.findByRole('tooltip')).toHaveTextContent('Turn them off in Organization settings to download ranked choices.');
   expect(downloadRankingExport).not.toHaveBeenCalled();
 });
 test('nonblind chapters can export rankings and see failures without a false success', async () => {
@@ -77,7 +80,7 @@ test('blind submission status shows saved twins capacity without loading ranked 
   expect(screen.getByText('Matching capacity: 1 Little (saved/default)')).toBeInTheDocument();
   expect(screen.getByText('Matching capacity: Not submitted — defaults to 1 Little')).toBeInTheDocument();
   expect(getRankingExport).not.toHaveBeenCalled();
-  expect(screen.getByRole('button',{name:'Download ranked choices'})).toBeDisabled();
+  expect(screen.getByRole('button',{name:'Download ranked choices'})).toHaveAttribute('aria-disabled', 'true');
 });
 
 test('pre-matching status displays a saved triplets choice capped at twins', async () => {

@@ -1,8 +1,5 @@
-import PublicPageNavigation from '../components/PublicPageNavigation';
-import HomeWordmark from '../components/HomeWordmark';
 import Button from '../components/Button';
 import { ArrowLeft } from 'lucide-react';
-import PageHeader from '../components/PageHeader';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
@@ -139,46 +136,28 @@ const FAQ = () => {
 
   return (
     <div className="min-h-screen w-full flex flex-col items-center px-5 md:px-8 py-8">
-      <section className="ss-frost w-full max-w-3xl rounded-panel bg-white/25 shadow-[0_20px_60px_-40px_rgba(15,45,32,0.35)] px-6 md:px-12 pt-8 pb-10 md:pt-10 md:pb-14 flex flex-col">
-        <PageHeader className="flex flex-wrap items-center justify-between gap-3 mb-8">
-          {user ? <HomeWordmark /> : <PublicPageNavigation currentPage="/faq" />}
-          {user && (
-            <Button variant="quiet" size="sm" onClick={() => navigate('/dashboard')}>
-              <ArrowLeft size={14} aria-hidden="true" /> Back to dashboard
-            </Button>
-          )}
-        </PageHeader>
-
-        <div className="text-center mb-8">
-          <h1 className="font-display text-[38px] md:text-[46px] leading-[1.1] font-medium text-[color:var(--ss-ink-1)]">
-            Frequently Asked Questions
+      <section className="ss-frost w-full max-w-3xl rounded-panel bg-white/25 shadow-[0_20px_60px_-40px_rgba(15,45,32,0.35)] px-6 md:px-12 pt-8 pb-14 md:pt-10 md:pb-16 flex flex-col">
+        {user && (
+          <Button variant="ghost" size="sm" className="mb-4 self-start !px-2" onClick={() => navigate('/dashboard')}>
+            <ArrowLeft size={14} aria-hidden="true" /> Back to dashboard
+          </Button>
+        )}
+        <div className="text-center mb-10 md:mb-14">
+          <h1 className="font-display text-[38px] md:text-[52px] leading-[1.05] font-medium text-[color:var(--ss-ink-1)]">
+            Frequently asked{' '}
+            <span className="block italic text-[color:var(--ss-jade-soft)]">questions</span>
           </h1>
-          <p className="mt-3 ss-caption max-w-lg mx-auto">
-            Pick the section that matches your role in your chapter.
-          </p>
         </div>
 
-        <nav className="flex justify-center gap-3 flex-wrap mb-8">
-          {SECTIONS.map(s => (
-            <a
-              key={s.id}
-              href={`#${s.id}`}
-              className="inline-flex items-center justify-center rounded-control border border-[color:var(--ss-jade-line)] bg-white/60 px-6 py-2.5 text-sm font-medium text-[color:var(--ss-ink-2)] transition-colors hover:bg-[color:var(--ss-jade-deep)] hover:text-white hover:border-transparent"
-            >
-              {s.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-6">
           {SECTIONS.map(section => (
-            <section key={section.id} id={section.id} className="ss-surface scroll-mt-8">
-              <h2 className="font-display text-[24px] font-medium text-[color:var(--ss-ink-1)]">
+            <section key={section.id} id={section.id} className="scroll-mt-8 rounded-panel border border-[color:var(--ss-surface-border)] bg-white/60 p-6 shadow-[0_10px_30px_-25px_rgba(15,45,32,0.4)] md:p-8">
+              <h2 className="font-display text-[26px] md:text-[28px] font-medium text-[color:var(--ss-ink-1)]">
                 {section.label}
               </h2>
-              <p className="ss-caption mb-4">{section.intro}</p>
+              <p className="ss-caption mt-1">{section.intro}</p>
 
-              <div className="flex flex-col">
+              <div className="mt-4 flex flex-col">
                 {section.items.map((item, i) => {
                   const key = `${section.id}-${i}`;
                   const open = openKeys.has(key);
@@ -195,6 +174,7 @@ const FAQ = () => {
                       >
                         <span className="font-medium text-[color:var(--ss-ink-2)]">{item.q}</span>
                         <span
+                          aria-hidden="true"
                           className={`flex-shrink-0 text-[color:var(--ss-jade)] text-xl leading-none transition-transform ${
                             open ? 'rotate-45' : ''
                           }`}
@@ -203,7 +183,7 @@ const FAQ = () => {
                         </span>
                       </button>
                       {open && (
-                        <p className="text-[color:var(--ss-ink-4)] leading-relaxed pb-4 pr-8">
+                        <p className="text-[color:var(--ss-ink-4)] leading-relaxed pb-4 md:pr-8">
                           {item.a}
                         </p>
                       )}

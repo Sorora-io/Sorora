@@ -1,3 +1,4 @@
+import { Check, Copy } from 'lucide-react';
 import { SHOW_MATCHING_EMAIL_TOOLS } from '../lib/features';
 import Settings from './group/Settings';
 import { RosterContent } from './group/Roster';
@@ -496,7 +497,7 @@ export const OrganizationTab = ({ membership, onNavigate }: {
       await navigator.clipboard.writeText(kind === 'code' ? joinCode : joinLink);
       setCopied(kind);
     } catch {
-      setCopyError('Could not copy. Select and copy the code or link below.');
+      setCopyError('Could not copy. Select the code or link and copy it manually.');
     }
   };
   if (!isEffectiveAdmin(membership)) return null;
@@ -508,13 +509,19 @@ export const OrganizationTab = ({ membership, onNavigate }: {
       <SectionHeading>Invite members</SectionHeading>
       <p className="mt-2 text-sm text-[color:var(--ss-ink-3)]">Share this code or join link so members can request to join your chapter.</p>
       <p className="ss-label mt-5">Join code</p>
-      <code className="mt-2 block select-all break-all font-mono text-3xl sm:text-4xl tracking-widest text-[color:var(--ss-ink-1)]">{joinCode}</code>
-      <div className="mt-4 flex flex-wrap gap-2">
-        <Button variant="outline" size="sm" onClick={() => copyInvite('code')}>Copy join code</Button>
-        <Button variant="outline" size="sm" onClick={() => copyInvite('link')}>Copy join link</Button>
+      <div className="mt-2 flex items-center gap-2">
+        <code className="min-w-0 select-all break-all font-mono text-3xl tracking-widest text-[color:var(--ss-ink-1)] sm:text-4xl">{joinCode}</code>
+        <Button variant="ghost" size="sm" className="h-11 w-11 shrink-0 !p-0" aria-label="Copy join code" title="Copy join code" onClick={() => copyInvite('code')}>
+          {copied === 'code' ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
+        </Button>
       </div>
       <p className="ss-label mt-4">Join link</p>
-      <p className="mt-1 break-all select-all text-sm text-[color:var(--ss-ink-3)]">{joinLink}</p>
+      <div className="mt-1 flex items-center gap-2">
+        <p className="min-w-0 select-all break-all text-sm text-[color:var(--ss-ink-3)]">{joinLink}</p>
+        <Button variant="ghost" size="sm" className="h-11 w-11 shrink-0 !p-0" aria-label="Copy join link" title="Copy join link" onClick={() => copyInvite('link')}>
+          {copied === 'link' ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
+        </Button>
+      </div>
       {copied && <p role="status" className="ss-caption mt-2">{copied === 'code' ? 'Join code copied.' : 'Join link copied.'}</p>}
       {copyError && <p role="alert" className="mt-2 text-sm text-[color:var(--ss-error)]">{copyError}</p>}
     </section>

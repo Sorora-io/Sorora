@@ -18,6 +18,7 @@ import { sendRankingReminders } from '../../lib/reminders';
 import { queryKeys } from '../../lib/queryKeys';
 import LoadingLogo from '../../components/LoadingLogo';
 import Button from '../../components/Button';
+import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/ui/tooltip';
 
 const Status = () => {
   const { user } = useAuth();
@@ -27,6 +28,7 @@ const Status = () => {
   const { membership } = useGroup();
   const group = membership?.group;
 
+  const [exportHintOpen, setExportHintOpen] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState('');
   const [exportMessage, setExportMessage] = useState('');
@@ -94,7 +96,7 @@ const Status = () => {
   };
 
   const handleExport = async () => {
-    if (!group || !cycleId) return;
+    if (!group || !cycleId || (group.blind_rankings ?? true)) return;
     setExporting(true);
     setExportError('');
     setExportMessage('');
@@ -221,40 +223,57 @@ const Status = () => {
           <h2 className="font-medium text-[color:var(--ss-ink-1)]">Ranked choices</h2>
           <p className="mt-2 ss-caption">One row per member, with twins/triplets preference and choices in rank order.</p>
           <div className="mt-4">
-            <Button variant="outline" size="sm" onClick={handleExport} disabled={exporting || (group.blind_rankings ?? true)}>
-              {exporting ? 'Downloading…' : 'Download ranked choices'}
-            </Button>
+            {(group.blind_rankings ?? true) ? (
+              <Tooltip open={exportHintOpen} onOpenChange={setExportHintOpen}>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    aria-disabled="true"
+                    className="cursor-help"
+                    onClick={event => {
+                      event.preventDefault();
+                      setExportHintOpen(true);
+                    }}
+                  >
+                    Download ranked choices
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent className="max-w-[min(18rem,calc(100vw-2rem))]">
+                  Blind rankings are on. Turn them off in Organization settings to download ranked choices.
+                </TooltipContent>
+              </Tooltip>
+            ) : (
+              <Button variant="outline" size="sm" onClick={handleExport} disabled={exporting}>
+                {exporting ? 'Downloading…' : 'Download ranked choices'}
+              </Button>
+            )}
           </div>
-          {(group.blind_rankings ?? true) && <div className="mt-3">
-            <p className="ss-caption">Blind rankings are on. Turn them off in Organization settings to download ranked choices.</p>
-            <Button variant="quiet" size="sm" className="mt-2" onClick={() => navigate('/group/settings')}>Organization settings</Button>
-          </div>}
           {exportError && <p role="alert" className="mt-3 text-sm text-[color:var(--ss-error)]">{exportError}</p>}
           {exportMessage && <p role="status" className="mt-3 ss-caption">{exportMessage}</p>}
         </section>}
 
         {error && <p role="alert" className="mt-4 text-[color:var(--ss-error)] text-sm">{error}</p>}
 
-        {cycleId && !allSubmitted && !loading && (
-          <div className="mt-6 ss-surface">
-            <p className="text-[color:var(--ss-ink-3)] text-sm mb-3">
-              Not everyone has submitted their ranking yet — you can still run matching, but unsubmitted
-              members will be treated as having no preferences.
-            </p>
-            {SHOW_MATCHING_EMAIL_TOOLS && <Button variant="outline" size="sm" onClick={handleRemind} disabled={reminding}>
-              {reminding ? 'Sending…' : 'Send reminder emails'}
-            </Button>}
-            {SHOW_MATCHING_EMAIL_TOOLS && reminderMessage && (
-              <p className="text-[color:var(--ss-jade)] text-sm mt-2">{reminderMessage}</p>
-            )}
-            {SHOW_MATCHING_EMAIL_TOOLS && reminderError && (
-              <p className="text-[color:var(--ss-error)] text-sm mt-2">{reminderError}</p>
-            )}
-          </div>
-        )}
-
         {cycleId && (
-          <div className="mt-8">
+          <div className="mt-8 space-y-4">
+            {!allSubmitted && !loading && (
+              <div className="space-y-3">
+                <p className="text-[color:var(--ss-ink-3)] text-sm">
+                  Not everyone has submitted their ranking yet — you can still run matching, but unsubmitted
+                  members will be treated as having no preferences.
+                </p>
+                {SHOW_MATCHING_EMAIL_TOOLS && <Button variant="outline" size="sm" onClick={handleRemind} disabled={reminding}>
+                  {reminding ? 'Sending…' : 'Send reminder emails'}
+                </Button>}
+                {SHOW_MATCHING_EMAIL_TOOLS && reminderMessage && (
+                  <p className="text-[color:var(--ss-jade)] text-sm">{reminderMessage}</p>
+                )}
+                {SHOW_MATCHING_EMAIL_TOOLS && reminderError && (
+                  <p className="text-[color:var(--ss-error)] text-sm">{reminderError}</p>
+                )}
+              </div>
+            )}
             <Button data-tour="run-matching" size="lg" fullWidth onClick={handleRun} disabled={running || loading || rows.length === 0} aria-busy={running} aria-label={running ? 'Finding matches…' : 'Run matching'} className={running ? 'motion-safe:animate-pulse' : ''}>
               {running && <LoadingLogo size={20} />}
               {running ? 'Finding matches…' : 'Run matching'}

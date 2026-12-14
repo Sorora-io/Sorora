@@ -10,7 +10,7 @@ jest.mock('./AccountMenu', () => () => <button aria-label="Account options">Samp
 test('the welcome page has one main header and no duplicate branding or account control inside the card', () => {
  render(<MemoryRouter><HomeHeader /><main><Index /></main></MemoryRouter>);
  const header = screen.getByRole('banner', { name: 'Main header' });
- expect(within(header).getByRole('button', { name: 'Sorora home' })).toBeInTheDocument();
+ expect(within(header).getByRole('button', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
  expect(within(header).getByRole('button', { name: 'Account options' })).toBeInTheDocument();
  const main = screen.getByRole('main');
  expect(within(main).getByRole('heading', { name: /Welcome back, Sample/ })).toBeInTheDocument();

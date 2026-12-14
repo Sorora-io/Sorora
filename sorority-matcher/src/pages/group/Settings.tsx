@@ -600,7 +600,7 @@ const Settings = ({ superuserContext, embedded = false }: { superuserContext?: S
         <div className={`${sectionClass} flex flex-col gap-3`}>
           <h2 className={headingClass}>Rush cycle</h2>
           {cyclesLoading ? (
-            <div className="flex items-center gap-2 text-sm text-gray-500"><LoadingLogo size={18} /> Loading...</div>
+            <div className="flex items-center gap-2 text-sm text-[color:var(--ss-ink-5)]"><LoadingLogo size={18} /> Loading...</div>
           ) : (
             <>
               {activeCycle && (
@@ -612,11 +612,11 @@ const Settings = ({ superuserContext, embedded = false }: { superuserContext?: S
 
               {pastCycles.length > 0 && (
                 <div className="flex flex-col gap-1">
-                  <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Past cycles</p>
+                  <p className="text-xs font-semibold text-[color:var(--ss-ink-5)] uppercase tracking-wide">Past cycles</p>
                   {pastCycles.map(c => (
-                    <div key={c.id} className="flex items-center justify-between text-sm text-gray-600 px-1">
+                    <div key={c.id} className="flex items-center justify-between text-sm text-[color:var(--ss-ink-3)] px-1">
                       <span>{c.label}</span>
-                      <span className="text-xs text-gray-400">
+                      <span className="text-xs text-[color:var(--ss-ink-5)]">
                         {formatDate(c.started_at)}
                         {c.ended_at ? ` – ${formatDate(c.ended_at)}` : ''}
                       </span>
@@ -634,7 +634,7 @@ const Settings = ({ superuserContext, embedded = false }: { superuserContext?: S
                 </Button>
               ) : (
                 <div className="flex flex-col gap-2 p-3 bg-gold-50 border border-gold-200 rounded-md">
-                  <p className="text-sm text-gray-700">
+                  <p className="text-sm text-[color:var(--ss-ink-2)]">
                     Starting a new cycle closes {activeCycle ? `"${activeCycle.label}"` : 'the current cycle'} —
                     its rankings and pairings stay saved, but Bigs/Littles start ranking fresh under the new
                     cycle. Chapter membership isn't affected.
@@ -663,16 +663,11 @@ const Settings = ({ superuserContext, embedded = false }: { superuserContext?: S
         <div className={`${sectionClass} flex flex-col gap-3`}>
           <h2 className={headingClass}>Ownership</h2>
           {adminsLoading ? (
-            <div className="flex items-center gap-2 text-sm text-gray-500"><LoadingLogo size={18} /> Loading...</div>
+            <div className="flex items-center gap-2 text-sm text-[color:var(--ss-ink-5)]"><LoadingLogo size={18} /> Loading...</div>
           ) : isOwner ? (
             <>
               <p className="ss-caption">You're the owner of this chapter.</p>
-              {otherAdmins.length === 0 ? (
-                <p className="ss-caption">
-                  There's no other admin to hand ownership to yet — approve someone else as admin
-                  first.
-                </p>
-              ) : !confirmingTransfer ? (
+              {otherAdmins.length === 0 ? null : !confirmingTransfer ? (
                 <>
                   <select
                     aria-label="New owner"

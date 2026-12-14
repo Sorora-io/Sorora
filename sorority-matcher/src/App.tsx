@@ -79,7 +79,7 @@ const AppShell = () => {
     <div className={`${workspace ? 'ss-workspace ' : ''}min-h-screen flex flex-col`}>
       <AnalyticsIdentity />
       <AnalyticsPageviews />
-      {user && pathname === '/' && <HomeHeader />}
+      {['/', '/about', '/faq', '/contact'].includes(pathname) && <HomeHeader currentPage={pathname} />}
       {user && groupError && (
         <div role="alert" className="mx-auto my-4 max-w-2xl rounded-xl border border-brick p-4 text-sm">
           <p>We couldn’t finish loading your chapter: {groupError}</p>

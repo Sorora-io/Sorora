@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useGroup } from '../contexts/GroupContext';
@@ -7,13 +7,9 @@ import { useMyProfile } from '../hooks/useMyProfile';
 import Button from '../components/Button';
 import SceneShell, { SceneDots } from '../components/SceneShell';
 
-// The design canvas opens on a huge Georgia-serif "sorora" wordmark with
-// a single quiet "Meet sorora ↓" begin button — a moment of stillness
-// before the 3 value-prop slides and the join/create choice. `step === 0`
-// is that opening; `step 1..4` are the four intro slides.
 interface Slide {
   heading: string;
-  body: string;
+  body?: string;
 }
 
 const SLIDES: Slide[] = [
@@ -30,10 +26,14 @@ const SLIDES: Slide[] = [
     body: 'Your admin reviews submissions and generates pairings from your chapter’s preferences and matching rules.',
   },
   {
-    heading: 'Your chapter starts here.',
-    body: 'Joining your organization, or setting it up?',
+    heading: 'Join or create a chapter',
   },
 ];
+
+const CHAPTER_PATHS = [
+  { value: 'join', label: 'Join a chapter', description: 'I have a code from my chapter.' },
+  { value: 'create', label: 'Create a chapter', description: 'I’m setting up my chapter on Sorora.' },
+] as const;
 
 const Heading = ({ text }: { text: string }) => (
   <h1 className="font-display text-[38px] md:text-[56px] leading-[1.05] font-medium text-[color:var(--ss-ink-1)] whitespace-pre-line">
@@ -41,9 +41,6 @@ const Heading = ({ text }: { text: string }) => (
   </h1>
 );
 
-// The opening scene: nothing but the huge serif wordmark, resting on the
-// glass. No kicker, no subhead. Georgia is deliberate — everything on
-// this scene is one big letterform choice.
 const OpeningWordmark = () => (
   <h1
     className="font-display text-[color:var(--ss-ink-1)] leading-none"
@@ -61,7 +58,7 @@ const Index = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { memberships, membership, initialized, error: membershipError } = useGroup();
-  const [step, setStep] = useState(0);
+  const [searchParams] = useSearchParams();
 
   const { data: profile, isPending: profilePending } = useMyProfile();
 
@@ -108,95 +105,88 @@ const Index = () => {
     );
   }
 
-  // step 0 = opening wordmark; step 1..SLIDES.length = the intro slides.
-  // Keeping the wordmark as step 0 (not a separate route) means "Start
-  // over" can dump the visitor right back to that quiet first breath.
-  const onOpening = step === 0;
+  return searchParams.get('tour') === '1' ? (
+    <PublicTour />
+  ) : (
+    <SceneShell
+      centered
+      showHeader={false}
+      footer={<Button size="lg" onClick={() => navigate('/?tour=1')}>Take the tour</Button>}
+    >
+      <OpeningWordmark />
+    </SceneShell>
+  );
+};
+
+const PublicTour = () => {
+  const navigate = useNavigate();
+  const [step, setStep] = useState(1);
+  const [chapterPath, setChapterPath] = useState<typeof CHAPTER_PATHS[number]['value'] | null>(null);
   const slideIndex = step - 1;
   const slide = SLIDES[slideIndex];
   const isLastSlide = step === SLIDES.length;
 
-  if (onOpening) {
-    return (
-      <SceneShell
-        centered
-        topRightLabel="About"
-        onTopRight={() => navigate('/about')}
-        footer={
-          <>
-            <Button size="lg" onClick={() => setStep(1)}>
-              Meet sorora ↓
-            </Button>
-            <Button
-              size="md"
-              variant="outline"
-              onClick={() => navigate('/login')}
-            >
-              I already have an account
-            </Button>
-          </>
-        }
-      >
-        <OpeningWordmark />
-      </SceneShell>
-    );
-  }
-
   return (
     <SceneShell
-      centered
       stable
-      topRightLabel={step > 1 ? "Start over" : null}
-      onTopRight={() => setStep(0)}
+      showHeader={false}
       footer={
         <>
-          {isLastSlide ? (
-            <div className="ss-intro-actions flex flex-wrap items-center justify-center gap-3 w-full">
-              <Button
-                size="lg"
-                onClick={() => navigate('/login?mode=signup&path=join')}
-              >
-                Join a chapter
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                onClick={() => navigate('/login?mode=signup&path=create')}
-              >
-                Create a chapter
-              </Button>
-              <Button
-                size="md"
-                variant="ghost"
-                className="basis-full"
-                onClick={() => setStep(step - 1)}
-              >
-                <ArrowLeft size={16} /> Back
-              </Button>
-            </div>
-          ) : (
-            <div className="ss-intro-actions flex flex-wrap items-center justify-center gap-3">
-              <Button
-                size="lg"
-                variant="outline"
-                onClick={() => setStep(step - 1)}
-              >
-                <ArrowLeft size={16} /> Back
-              </Button>
-              <Button size="lg" onClick={() => setStep(step + 1)}>
-                Continue <ArrowRight size={16} />
-              </Button>
-            </div>
-          )}
+          <div className="ss-intro-actions grid w-full max-w-xs grid-cols-2 gap-3">
+            <Button
+              size="lg"
+              variant="outline"
+              className="!px-3"
+              onClick={() => {
+                if (isLastSlide) setChapterPath(null);
+                if (step === 1) navigate('/', { replace: true });
+                else setStep(step - 1);
+              }}
+            >
+              <ArrowLeft size={16} aria-hidden="true" /> Back
+            </Button>
+            <Button
+              size="lg"
+              className="!px-3"
+              disabled={isLastSlide && !chapterPath}
+              onClick={() => {
+                if (!isLastSlide) setStep(step + 1);
+                else if (chapterPath) navigate(`/login?mode=signup&path=${chapterPath}`);
+              }}
+            >
+              Continue <ArrowRight size={16} aria-hidden="true" />
+            </Button>
+          </div>
           <SceneDots current={slideIndex} total={SLIDES.length} />
         </>
       }
     >
       <div className="ss-kicker">{`${step} / ${SLIDES.length}`}</div>
       <Heading text={slide.heading} />
-      <p className="mt-6 max-w-xl text-[color:var(--ss-ink-5)] text-lg leading-relaxed">
-        {slide.body}
-      </p>
+      {slide.body && (
+        <p className="mt-6 max-w-xl text-[color:var(--ss-ink-5)] text-lg leading-relaxed">{slide.body}</p>
+      )}
+      {isLastSlide && (
+        <fieldset className="mt-6 grid w-full max-w-md gap-2 text-left">
+          <legend className="sr-only">Chapter setup</legend>
+          {CHAPTER_PATHS.map(({ value, label, description }) => (
+            <label key={value} className="flex cursor-pointer items-start gap-3 rounded-control border border-[color:var(--ss-input-border)] px-4 py-3 has-[:checked]:border-[color:var(--ss-selection-border)] has-[:checked]:bg-[color:var(--ss-selection-bg)]">
+              <input
+                type="radio"
+                name="chapter-path"
+                value={value}
+                checked={chapterPath === value}
+                onChange={() => setChapterPath(value)}
+                className="mt-1 h-4 w-4 shrink-0 accent-[color:var(--ss-jade-deep)]"
+              />
+              <span>
+                <span className="block text-sm font-semibold text-[color:var(--ss-ink-1)]">{label}</span>
+                <span className="ss-caption block">{description}</span>
+              </span>
+            </label>
+          ))}
+        </fieldset>
+      )}
     </SceneShell>
   );
 };

@@ -1,5 +1,3 @@
-import PublicPageNavigation from '../components/PublicPageNavigation';
-import PageHeader from '../components/PageHeader';
 import { Link } from 'react-router-dom';
 
 const missionItems = [
@@ -79,10 +77,6 @@ const About = () => {
           aria-hidden
           className="pointer-events-none absolute -bottom-32 -left-24 h-72 w-72 rounded-full bg-[color:var(--ss-jade-soft)] opacity-[0.06] blur-3xl"
         />
-
-        <PageHeader className="relative flex items-center justify-between mb-10">
-          <PublicPageNavigation currentPage="/about" />
-        </PageHeader>
 
         <div className="relative text-center mb-14">
           <span className="ss-kicker">How Sorora works</span>
